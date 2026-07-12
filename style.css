@@ -1,0 +1,196 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box; 
+}
+ body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#123a1a,#238061,#11e246);
+    color:#fff; overflow-x:hidden;
+} 
+ /* ========================= STARS ========================= */
+ #stars{ 
+    position:fixed;
+    width:100%; 
+    height:100%; 
+    top:0;
+    left:0; 
+    background-image: radial-gradient(white 1px,transparent 1px), radial-gradient(#ffb6ff 1px,transparent 1px);
+    background-size:80px 80px,120px 120px;
+    animation:starsMove 60s linear infinite;
+    z-index:-1; } @keyframes starsMove{ from{ background-position:0 0,0 0; } to{ background-position:0 1000px,500px 1000px; }
+}
+/* ========================= COUNTDOWN ========================= */
+#countdownPage{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column; 
+    justify-content:center;
+    align-items:center;
+     text-align:center; 
+     padding:20px; 
+} 
+.subtitle{ 
+    color:#ffc7ff; 
+    font-size:24px;
+     margin-bottom:20px;
+} 
+#countdownPage h1{ 
+    font-family:'Great Vibes',cursive;
+    font-size:65px; 
+    margin-bottom:30px;
+}
+.cake{
+    font-size:100px;
+    animation:float 3s ease-in-out infinite;
+}
+ @keyframes float{
+     0%,100%{ transform:translateY(0); 
+} 
+    50%{ transform:translateY(-20px);
+} 
+}
+.countdown{ 
+    display:flex; 
+    gap:25px;
+    margin-top:50px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.time-box{ 
+    width:130px; 
+    height:130px;
+    background:rgba(255,255,255,.12);
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    display:flex; 
+    flex-direction:column; 
+    justify-content:center;
+    align-items:center;
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 0 30px rgba(255,105,180,.4); 
+} 
+.time-box span{
+    font-size:48px;
+    font-weight:700; 
+} 
+.time-box small{
+    margin-top:10px; color:#ffd3f7;
+}
+#birthdayPage{
+    display:none;
+    min-height:100vh;
+    padding:60px 20px;
+    text-align:center;
+    animation:fadeIn 2s ease;
+} 
+.birthday-title{
+    font-family:'Great Vibes',cursive;
+    font-size:70px; 
+    color:#ffd6f5;
+    margin-bottom:15px;
+}
+.name{
+    font-size:32px; 
+    color:#ffffff; 
+    margin-bottom:40px;
+} 
+/* ========================= GALLERY ========================= */
+.gallery{
+    display:flex; 
+    justify-content:center;
+    align-items:center; 
+    flex-wrap:wrap;
+    gap:25px; 
+    margin-bottom:50px; 
+}
+.gallery img{
+    width:260px;
+    height:340px; 
+    object-fit:cover;
+    border-radius:25px; 
+    border:4px solid white; box-shadow:0 0 30px rgba(255,105,180,.5); 
+    transition:.5s;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg,#ff69b4,#8a2be2,#00d4ff) border-box;
+    box-shadow: 0 025px rgb(255, 105,180, 0.45);
+}
+.gallery img:hover{
+    transform:scale(1.08) rotate(2deg);
+}
+ /* ========================= MESSAGE ========================= */
+.message{
+    max-width:800px;
+    margin:auto;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px; 
+    box-shadow:0 0 30px rgba(255,255,255,.15); 
+} 
+.message h2{ font-size:38px; 
+    color:#ffd6f5; 
+    margin-bottom:20px; 
+}
+ 
+.message p{ 
+    font-size:20px; 
+    line-height:1.9; 
+    color:white; 
+}
+ /* ========================= BUTTON ========================= */ 
+ #musicBtn{ 
+    margin-top:40px; 
+    padding:16px 40px; 
+    font-size:20px; 
+    border:none; 
+    border-radius:50px; 
+    background:#ff4fa3; 
+    color:white; 
+    cursor:pointer; 
+    transition:.3s; 
+    box-shadow:0 0 20px rgba(255,79,163,.5); 
+} 
+#musicBtn:hover{ 
+    transform:scale(1.08); 
+    background:#ff2b8a; 
+} 
+/* ========================= ANIMATIONS ========================= */ 
+@keyframes fadeIn{ 
+    from{ opacity:0; 
+        transform:translateY(40px); 
+    } to{ opacity:1; transform:translateY(0); 
+    } } 
+/* ========================= MOBILE ========================= */ 
+@media(max-width:768px){ 
+    #countdownPage h1{
+    font-size: 42px;
+}
+.birthday-title{
+    font-size: 48px;
+}
+.gallery img{
+    width: 90%;
+    max-width: 320%;
+    height: auto;
+}
+.time-box{
+    width: 100px;
+    height: 100px;
+}
+.time-box span{
+    font-size: 36px;
+}
+.message{
+    padding: 25px;
+}
+.message p{
+    font-size: 17px;
+}
+}
+.confetti{
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    pointer-events: none;
+}
